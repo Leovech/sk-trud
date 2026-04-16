@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СК Труд — Строительная Компания</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@300;400;500;600&display=swap');
+
+  :root {
+    --black: #17191c;          /* графит */
+    --black-deep: #0e1013;     /* тёмный графит для контрастных блоков */
+    --white: #f5f4f0;
+    --grey-light: #e8e6e0;
+    --grey-mid: #9a9690;
+    --grey-dark: #3a3835;
+    --accent: #ea580c;         /* яркий акцент — оранжевый */
+    --accent-soft: rgba(234, 88, 12, 0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 48px;
+    background: var(--white);
+    border-bottom: 1px solid var(--grey-light);
+  }
+
+  .nav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px; font-weight: 900;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    font-weight: 300;
+    font-size: 11px;
+    display: block;
+    letter-spacing: 0.18em;
+    color: var(--grey-mid);
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--grey-dark); text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  .nav-cta {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    background: var(--black); color: var(--white);
+    border: none; padding: 12px 28px; cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    padding: 80px 48px 80px 48px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--grey-light);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--grey-mid); margin-bottom: 32px;
+  }
+
+  .hero-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(56px, 8vw, 100px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+
+  .hero-title .sk {
+    font-size: 0.35em;
+    font-weight: 600;
+    color: var(--accent);
+    display: block;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+  }
+
+  .hero-desc {
+    font-size: 16px; line-height: 1.7;
+    color: var(--grey-dark);
+    max-width: 400px;
+    margin-bottom: 48px;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 16px; align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    background: var(--black); color: var(--white);
+    border: 1.5px solid var(--black); padding: 16px 36px; cursor: pointer;
+    transition: all 0.2s; text-decoration: none;
+  }
+
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+  .btn-secondary {
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--grey-mid); text-decoration: none;
+    border-bottom: 1px solid var(--grey-light);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--black); border-color: var(--black); }
+
+  .hero-right {
+    background: var(--black);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 48px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-right-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hero-stats {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: rgba(255,255,255,0.1);
+  }
+
+  .stat {
+    background: var(--black);
+    padding: 32px 28px;
+  }
+
+  .stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 42px; font-weight: 900;
+    color: var(--accent); line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex; align-items: baseline; gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .section-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px; color: var(--accent);
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700; line-height: 1.1;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 120px 48px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+    border-bottom: 1px solid var(--grey-light);
+  }
+
+  .about-text p {
+    font-size: 17px; line-height: 1.8;
+    color: var(--grey-dark); margin-bottom: 20px;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .about-list {
+    list-style: none;
+    border-top: 1px solid var(--grey-light);
+  }
+
+  .about-list li {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--grey-light);
+    font-size: 14px; letter-spacing: 0.05em;
+    color: var(--grey-dark);
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .about-list li::before {
+    content: '—';
+    color: var(--grey-mid);
+    font-size: 12px;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 120px 48px;
+    border-bottom: 1px solid var(--grey-light);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--grey-light);
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 48px 36px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .service-card:hover { background: var(--black); }
+
+  .service-card:hover .service-title,
+  .service-card:hover .service-desc,
+  .service-card:hover .service-num { color: var(--white); }
+
+  .service-card:hover .service-num { color: rgba(255,255,255,0.3); }
+
+  .service-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px; color: var(--grey-mid);
+    letter-spacing: 0.1em; margin-bottom: 32px;
+    transition: color 0.2s;
+  }
+
+  .service-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px; font-weight: 700;
+    line-height: 1.2; margin-bottom: 16px;
+    transition: color 0.2s;
+  }
+
+  .service-desc {
+    font-size: 14px; line-height: 1.7;
+    color: var(--grey-dark);
+    transition: color 0.2s;
+  }
+
+  /* ── PROJECTS ── */
+  .projects {
+    padding: 120px 48px;
+    border-bottom: 1px solid var(--grey-light);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--grey-light);
+  }
+
+  .project-card {
+    background: var(--white);
+    position: relative; overflow: hidden;
+  }
+
+  .project-card:first-child {
+    grid-row: span 2;
+  }
+
+  .project-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--black);
+    position: relative; overflow: hidden;
+  }
+
+  .project-card:first-child .project-image {
+    aspect-ratio: 3/4;
+    height: 100%;
+  }
+
+  .project-image-inner {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .project-image-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+  }
+
+  .project-info {
+    padding: 28px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .project-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px; font-weight: 700;
+  }
+
+  .project-type {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--grey-mid);
+  }
+
+  /* ── PROCESS ── */
+  .process {
+    padding: 120px 48px;
+    background: var(--black);
+    color: var(--white);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .process .section-title { color: var(--white); }
+  .process .section-num { color: rgba(255,255,255,0.3); }
+
+  .process-steps {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.08);
+    margin-top: 64px;
+  }
+
+  .process-step {
+    background: var(--black);
+    padding: 40px 28px;
+  }
+
+  .step-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 36px; font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 20px; line-height: 1;
+  }
+
+  .step-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--white); margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .step-desc {
+    font-size: 12px; line-height: 1.7;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 120px 48px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900; line-height: 1.05;
+    margin-bottom: 40px;
+  }
+
+  .contact-details {
+    list-style: none;
+    border-top: 1px solid var(--grey-light);
+  }
+
+  .contact-details li {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--grey-light);
+  }
+
+  .contact-details .detail-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--grey-mid); margin-bottom: 6px;
+  }
+
+  .contact-details .detail-value {
+    font-size: 16px; color: var(--black);
+    text-decoration: none;
+  }
+
+  .contact-details a:hover { text-decoration: underline; }
+
+  .contact-form {
+    display: flex; flex-direction: column; gap: 0;
+    border-top: 1px solid var(--grey-light);
+  }
+
+  .form-group {
+    border-bottom: 1px solid var(--grey-light);
+    padding: 20px 0;
+  }
+
+  .form-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--grey-mid); display: block; margin-bottom: 8px;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%; background: transparent; border: none; outline: none;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px; color: var(--black);
+    padding: 4px 0;
+  }
+
+  .form-textarea { resize: none; height: 80px; }
+
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--grey-mid); }
+
+  .form-submit {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    background: var(--black); color: var(--white);
+    border: 1.5px solid var(--black); padding: 18px 40px;
+    cursor: pointer; margin-top: 32px; align-self: flex-start;
+    transition: all 0.2s;
+  }
+
+  .form-submit:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--grey-light);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--black);
+  }
+
+  .footer-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px; font-weight: 900;
+    color: var(--white); letter-spacing: 0.05em;
+  }
+
+  .footer-copy {
+    font-size: 12px; color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--black);
+    padding: 16px 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .ticker-track {
+    display: flex; gap: 64px;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-item {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px; font-weight: 400;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .ticker-item span { color: var(--accent); margin: 0 16px; }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 24px; }
+    .about, .contact { grid-template-columns: 1fr; gap: 48px; padding: 80px 24px; }
+    .services { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .projects { padding: 80px 24px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card:first-child { grid-row: span 1; }
+    .project-card:first-child .project-image { aspect-ratio: 4/3; height: auto; }
+    .process { padding: 80px 24px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 20px; padding: 32px 24px; text-align: center; }
+    .footer-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    ТРУД
+    <span>Строительная компания</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">О компании</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#projects">Объекты</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Связаться</button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" style="margin-top:80px;">
+  <div class="ticker-track">
+    <div class="ticker-item">Малоэтажное строительство <span>✦</span></div>
+    <div class="ticker-item">Многоэтажное строительство <span>✦</span></div>
+    <div class="ticker-item">Коммерческие объекты <span>✦</span></div>
+    <div class="ticker-item">Монолит <span>✦</span></div>
+    <div class="ticker-item">Кирпичная кладка <span>✦</span></div>
+    <div class="ticker-item">Отделочные работы <span>✦</span></div>
+    <div class="ticker-item">Полный цикл <span>✦</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item">Малоэтажное строительство <span>✦</span></div>
+    <div class="ticker-item">Многоэтажное строительство <span>✦</span></div>
+    <div class="ticker-item">Коммерческие объекты <span>✦</span></div>
+    <div class="ticker-item">Монолит <span>✦</span></div>
+    <div class="ticker-item">Кирпичная кладка <span>✦</span></div>
+    <div class="ticker-item">Отделочные работы <span>✦</span></div>
+    <div class="ticker-item">Полный цикл <span>✦</span></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Основана в 2003 году — Россия</p>
+    <h1 class="hero-title">
+      <span class="sk">СК</span>
+      ТРУД
+    </h1>
+    <p class="hero-desc">Строительная компания полного цикла. Жилые дома, коммерческие объекты, промышленное строительство — от проекта до сдачи ключей.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Обсудить проект</a>
+      <a href="#services" class="btn-secondary">Наши услуги</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-pattern"></div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Лет на рынке</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">150+</div>
+        <div class="stat-label">Объектов сдано</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Полный цикл</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Репутация</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">О компании</h2>
+    </div>
+    <div class="about-text">
+      <p>СК Труд — многопрофильная строительная компания с историей более 20 лет. Мы строим малоэтажные и многоэтажные здания, коммерческие и промышленные объекты по всей России.</p>
+      <p>Компания выполняет работы полного цикла: от подготовки земельного участка и разработки проекта до финальной отделки и передачи объекта заказчику.</p>
+      <p>Наш подход — строгий контроль качества на каждом этапе, прозрачное ценообразование и соблюдение сроков.</p>
+    </div>
+  </div>
+  <div>
+    <ul class="about-list">
+      <li>Монолитное и кирпичное строительство</li>
+      <li>Коттеджи и малоэтажные дома</li>
+      <li>Многоэтажные жилые комплексы</li>
+      <li>Коммерческие объекты и шоурумы</li>
+      <li>Фитнес-клубы и спортивные объекты</li>
+      <li>Склады и промышленные здания</li>
+      <li>Субподрядные и отделочные работы</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Направления работ</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">001</div>
+      <div class="service-title">Малоэтажное строительство</div>
+      <div class="service-desc">Коттеджи, таунхаусы, индивидуальные жилые дома. Монолит, кирпич, газобетон — под ключ.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">002</div>
+      <div class="service-title">Многоэтажное строительство</div>
+      <div class="service-desc">Жилые комплексы и многоквартирные дома. Проектирование, строительство, сдача в эксплуатацию.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">003</div>
+      <div class="service-title">Коммерческие объекты</div>
+      <div class="service-desc">Шоурумы, офисные центры, торговые помещения, фитнес-клубы и спортивные объекты.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">004</div>
+      <div class="service-title">Промышленное строительство</div>
+      <div class="service-desc">Склады, производственные корпуса, логистические комплексы. Быстровозводимые конструкции.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">005</div>
+      <div class="service-title">Монолит и кирпичная кладка</div>
+      <div class="service-desc">Субподрядные работы по монолитному домостроению и каменной кладке любой сложности.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">006</div>
+      <div class="service-title">Отделочные работы</div>
+      <div class="service-desc">Полный комплекс чистовой отделки жилых и коммерческих помещений. Любой класс.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Объекты</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-image">
+        <div class="project-image-inner"><span class="project-image-label">Фото объекта</span></div>
+      </div>
+      <div class="project-info">
+        <div>
+          <div class="project-name">ЖК Северный</div>
+          <div class="project-type">Многоэтажное жильё · 2023</div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-image">
+        <div class="project-image-inner"><span class="project-image-label">Фото объекта</span></div>
+      </div>
+      <div class="project-info">
+        <div>
+          <div class="project-name">Коттеджный посёлок</div>
+          <div class="project-type">Малоэтажное жильё · 2022</div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-image">
+        <div class="project-image-inner"><span class="project-image-label">Фото объекта</span></div>
+      </div>
+      <div class="project-info">
+        <div>
+          <div class="project-name">Фитнес-клуб</div>
+          <div class="project-type">Коммерческий объект · 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Как мы работаем</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Заявка и консультация</div>
+      <div class="step-desc">Обсуждаем задачу, объект, бюджет и сроки. Без обязательств.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Проект и смета</div>
+      <div class="step-desc">Подготавливаем проект, рабочую документацию и детальную смету.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Договор</div>
+      <div class="step-desc">Фиксируем все условия: стоимость, сроки, гарантии и ответственность.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Строительство</div>
+      <div class="step-desc">Ведём работы с контролем качества на каждом этапе. Регулярная отчётность.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">05</div>
+      <div class="step-title">Сдача объекта</div>
+      <div class="step-desc">Передаём объект с документацией, гарантией и постгарантийным обслуживанием.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <h2>Обсудим<br>ваш проект</h2>
+    <ul class="contact-details">
+      <li>
+        <div class="detail-label">Телефон</div>
+        <a href="tel:+79000000000" class="detail-value">+7 (900) 000-00-00</a>
+      </li>
+      <li>
+        <div class="detail-label">Email</div>
+        <a href="mailto:info@sktrud.ru" class="detail-value">info@sktrud.ru</a>
+      </li>
+      <li>
+        <div class="detail-label">Режим работы</div>
+        <div class="detail-value">Пн–Пт, 9:00 — 18:00</div>
+      </li>
+    </ul>
+  </div>
+  <div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label class="form-label">Имя</label>
+        <input type="text" class="form-input" placeholder="Ваше имя" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Телефон</label>
+        <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Тип объекта</label>
+        <input type="text" class="form-input" placeholder="Коттедж, склад, жилой комплекс...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Сообщение</label>
+        <textarea class="form-textarea" placeholder="Кратко опишите задачу"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ТРУД</div>
+  <div class="footer-copy">© 2025 СК Труд. Все права защищены.</div>
+  <ul class="footer-links">
+    <li><a href="#about">О компании</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Заявка отправлена ✓';
+  btn.style.background = '#0a0a0a';
+  btn.style.color = '#f5f4f0';
+  btn.disabled = true;
+}
+</script>
+
+</body>
+</html>

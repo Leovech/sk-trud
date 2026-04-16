@@ -1,0 +1,20 @@
+# Внутренние материалы — не публиковать
+sk-trud-brand.skill
+*.skill
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Логи и временные файлы
+*.log
+tmp/
+.cache/
